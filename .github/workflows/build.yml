@@ -11,8 +11,17 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - run: mvn -B package
+      - name: Build
+        run: |
+          POM=$(find . -name pom.xml -not -path "*/target/*" | head -n 1)
+          if [ -z "$POM" ]; then
+            echo "NO pom.xml found. This is what is in the repository:"
+            find . -not -path "./.git/*" -type f
+            exit 1
+          fi
+          echo "pom.xml found: $POM"
+          mvn -B -f "$POM" package
       - uses: actions/upload-artifact@v4
         with:
           name: SpecialWeapons
-          path: target/SpecialWeapons.jar
+          path: "**/target/SpecialWeapons.jar"
