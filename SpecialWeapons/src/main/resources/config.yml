@@ -1,0 +1,68 @@
+# ==========================================================
+#  SpecialWeapons - configuration
+#  Color codes use & (for example &6 = gold, &l = bold)
+#  After editing, run /sw reload in game.
+#  Item names and lore only change for NEW items (use /sw give again).
+# ==========================================================
+
+weapons:
+
+  # Right-click: freezes everything around you in place.
+  frost_horn:
+    name: "&b&lFrost Horn"
+    lore:
+      - "&7Right-click to blow the horn."
+      - "&7Everyone nearby is frozen in place"
+      - "&7for &b3-5 seconds&7."
+    cooldown-seconds: 20.0
+    radius: 8.0
+    min-seconds: 3
+    max-seconds: 5
+
+  # Arrows shot with this bow call down lightning where they land.
+  storm_bow:
+    name: "&e&lStormcaller Bow"
+    lore:
+      - "&7Arrows call down lightning"
+      - "&7where they land."
+    cooldown-seconds: 4.0
+    radius: 3.0
+    damage: 6.0
+
+  # Hitting something with this mace sends a shockwave that
+  # damages and launches everything around the target.
+  seismic_mace:
+    name: "&6&lSeismic Mace"
+    lore:
+      - "&7Your hit sends out a shockwave."
+      - "&7Nearby enemies are hurt and launched."
+    cooldown-seconds: 8.0
+    radius: 4.0
+    damage: 4.0
+    launch-strength: 0.9
+
+  # Right-click: teleports you forward in the direction you look.
+  blink_blade:
+    name: "&5&lBlink Blade"
+    lore:
+      - "&7Right-click to blink forward."
+    cooldown-seconds: 5.0
+    max-distance: 10.0
+
+messages:
+  prefix: "&8[&6SpecialWeapons&8] &r"
+  no-permission: "&cYou don't have permission."
+  on-cooldown: "&cOn cooldown: &e%seconds%s"
+  frozen: "&b&lFROZEN! &7You can't move."
+  released: "&aYou can move again."
+  frozen-cannot-use: "&cYou can't use weapons while frozen."
+  horn-used: "&bFrost Horn froze &e%count% &btargets."
+  blink-blocked: "&cNo room to blink there."
+  given: "&aGave &e%amount%x %weapon% &ato &e%player%&a."
+  received: "&aYou received &e%amount%x %weapon%&a."
+  unknown-weapon: "&cUnknown weapon. Use /sw list to see all weapons."
+  player-not-found: "&cPlayer not found."
+  invalid-amount: "&cAmount must be a number from 1 to 16."
+  reloaded: "&aConfig reloaded."
+  list-header: "&7Available weapons:"
+  usage: "&7/sw list\n&7/sw give <player> <weapon> [amount]\n&7/sw reload"

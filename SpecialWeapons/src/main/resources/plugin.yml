@@ -1,0 +1,20 @@
+name: SpecialWeapons
+version: 1.0.0
+main: de.specialweapons.SpecialWeaponsPlugin
+api-version: '1.21'
+description: Special weapons - Frost Horn, Stormcaller Bow, Seismic Mace and Blink Blade
+
+commands:
+  specialweapons:
+    description: Manage special weapons
+    usage: /<command> <give|list|reload>
+    aliases: [sw, weapons]
+    permission: specialweapons.admin
+
+permissions:
+  specialweapons.use:
+    description: Allows using special weapons
+    default: true
+  specialweapons.admin:
+    description: Allows giving weapons and reloading the config
+    default: op
